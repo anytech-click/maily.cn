@@ -3475,7 +3475,7 @@ function MessageReader(props: {
                 {onReply && (
                   <MessageActionButton
                     label={t('actions.reply')}
-                    pending={false}
+                    pending={actionPending !== null}
                     onClick={() => onReply(detail)}
                   >
                     <Reply className="size-4" />
@@ -3489,7 +3489,7 @@ function MessageReader(props: {
                         : undefined
                     }
                     label={t('actions.replyAll')}
-                    pending={false}
+                    pending={actionPending !== null}
                     onClick={() => onReplyAll(detail)}
                   >
                     <ReplyAll className="size-4" />
@@ -3503,7 +3503,7 @@ function MessageReader(props: {
                         : undefined
                     }
                     label={t('actions.forward')}
-                    pending={false}
+                    pending={actionPending !== null}
                     onClick={() => onForward(detail)}
                   >
                     <Forward className="size-4" />
@@ -3930,13 +3930,19 @@ function MessageMoreMenu(props: {
         className="w-72 max-w-[calc(100vw-2rem)]"
       >
         {props.onReplyAll && (
-          <DropdownMenuItem onClick={props.onReplyAll}>
+          <DropdownMenuItem
+            onClick={props.onReplyAll}
+            disabled={actionPending !== null}
+          >
             <ReplyAll className="size-4" />
             {t('actions.replyAll')}
           </DropdownMenuItem>
         )}
         {props.onForward && (
-          <DropdownMenuItem onClick={props.onForward}>
+          <DropdownMenuItem
+            onClick={props.onForward}
+            disabled={actionPending !== null}
+          >
             <Forward className="size-4" />
             {t('actions.forward')}
           </DropdownMenuItem>

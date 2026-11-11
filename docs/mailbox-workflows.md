@@ -17,6 +17,11 @@ README adapters forward the complete `listMessages` parameters.
 
 Reply all excludes the account's own address and deduplicates recipient email identities, preserving sender/To recipients in To and Cc recipients in Cc. It never copies Bcc. RFC messageId remains the reply threading header; storage row IDs are not RFC IDs. Conversation grouping uses explicit host thread IDs.
 
+Reply, Reply all and Forward controls, including their More-menu entries, stay
+disabled while a message action is pending. This includes automatic `markRead`
+on open and its follow-up mailbox refresh. Once the action settles, the controls
+open the ordinary seeded composition; opening it does not save or send a draft.
+
 Uploaded attachments are persisted host references in draft input. Acknowledged draft saves transfer ownership to the persisted draft; unsaved discarded uploads belong to the uploader cleanup capability. Save/send must not race pending uploads.
 
 Bulk actions operate on selected message IDs. Label IDs identify labels independently of names.

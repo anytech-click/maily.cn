@@ -3785,7 +3785,7 @@ function MessageReader(props: {
                 {onReply && (
                   <MessageActionButton
                     label={t('actions.reply')}
-                    pending={false}
+                    pending={actionPending !== null}
                     onClick={() => onReply(detail)}
                   >
                     <IconPlaceholder
@@ -3806,7 +3806,7 @@ function MessageReader(props: {
                         : undefined
                     }
                     label={t('actions.replyAll')}
-                    pending={false}
+                    pending={actionPending !== null}
                     onClick={() => onReplyAll(detail)}
                   >
                     <IconPlaceholder
@@ -3827,7 +3827,7 @@ function MessageReader(props: {
                         : undefined
                     }
                     label={t('actions.forward')}
-                    pending={false}
+                    pending={actionPending !== null}
                     onClick={() => onForward(detail)}
                   >
                     <IconPlaceholder
@@ -4301,7 +4301,10 @@ function MessageMoreMenu(props: {
         className="w-72 max-w-[calc(100vw-2rem)]"
       >
         {props.onReplyAll && (
-          <DropdownMenuItem onClick={props.onReplyAll}>
+          <DropdownMenuItem
+            onClick={props.onReplyAll}
+            disabled={actionPending !== null}
+          >
             <IconPlaceholder
   lucide="ReplyAll"
   tabler="IconCornerUpLeftDouble"
@@ -4314,7 +4317,10 @@ function MessageMoreMenu(props: {
           </DropdownMenuItem>
         )}
         {props.onForward && (
-          <DropdownMenuItem onClick={props.onForward}>
+          <DropdownMenuItem
+            onClick={props.onForward}
+            disabled={actionPending !== null}
+          >
             <IconPlaceholder
   lucide="Forward"
   tabler="IconArrowForward"

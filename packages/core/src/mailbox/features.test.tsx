@@ -1240,6 +1240,130 @@ describe('MailboxView feature contracts', () => {
     }
   });
 
+  it.each([
+    ['Reply', false],
+    ['Reply all', false],
+    ['Forward', false],
+    ['Reply all', true],
+    ['Forward', true],
+  ] as const)(
+    '%s (menu: %s) waits for automatic read acknowledgment and refresh before composing',
+    async (action, menu) => {
+      const message = detail(
+        row('unread-reply', 'Unread reply subject', { isUnread: true }),
+        {
+          toAddresses: ['me@example.com', 'colleague@example.com'],
+          ccAddresses: ['copy@example.com'],
+          bccAddresses: ['hidden@example.com'],
+          messageId: '<unread-reply@example.com>',
+        }
+      );
+      const read = deferred<MailyMailboxMessageDetail>();
+      const refresh = deferred<{ items: MailyMailboxMessageDetail[] }>();
+      const readMessage = { ...message, isUnread: false };
+      const listMessages = vi
+        .fn(() => refresh.promise)
+        .mockImplementationOnce(async () => ({ items: [message] }));
+      const runMessageAction = vi.fn(() => read.promise);
+      const createDraft = vi.fn(() => ({ id: 'reply-draft' }));
+      const rendered = await renderMailbox(
+        createDataSource({
+          listMessages,
+          getMessage: () => message,
+          runMessageAction,
+          createDraft,
+        }),
+        { markReadOnOpen: true, messageActions: ['markRead'] }
+      );
+      try {
+        await rendered.clickButtonContaining('Unread reply subject');
+        await flush();
+        expect(runMessageAction).toHaveBeenCalledExactlyOnceWith({
+          messageId: message.id,
+          action: 'markRead',
+          value: true,
+        });
+
+        if (menu) {
+          await act(async () => {
+            rendered.container
+              .querySelector('[aria-label="More"]')!
+              .dispatchEvent(
+                new MouseEvent('pointerdown', { bubbles: true, button: 0 })
+              );
+          });
+          await flush();
+        }
+        const control = () => {
+          const element = menu
+            ? Array.from(
+                document.querySelectorAll<HTMLElement>('[role="menuitem"]')
+              ).find((item) => item.textContent?.trim() === action)
+            : rendered.container.querySelector<HTMLButtonElement>(
+                `button[aria-label="${action}"]`
+              );
+          expect(element, action).toBeTruthy();
+          return element!;
+        };
+        const expectDisabled = (disabled: boolean) => {
+          if (menu) {
+            expect(control().getAttribute('aria-disabled')).toBe(
+              disabled ? 'true' : null
+            );
+          } else {
+            expect((control() as HTMLButtonElement).disabled).toBe(disabled);
+          }
+        };
+        expectDisabled(true);
+        await act(async () => control().click());
+        expect(
+          rendered.container.querySelector('input[name="subject"]')
+        ).toBeNull();
+        expect(createDraft).not.toHaveBeenCalled();
+
+        await act(async () => read.resolve(readMessage));
+        await flush();
+        expect(listMessages).toHaveBeenCalledTimes(2);
+        expectDisabled(true);
+        await act(async () => refresh.resolve({ items: [readMessage] }));
+        await flush();
+        expectDisabled(false);
+        await act(async () => control().click());
+        await flush();
+        const subject =
+          action === 'Forward'
+            ? 'Fwd: Unread reply subject'
+            : 'Re: Unread reply subject';
+        expect(
+          rendered.container.querySelector<HTMLInputElement>(
+            'input[name="subject"]'
+          )?.value
+        ).toBe(subject);
+        expect(createDraft).not.toHaveBeenCalled();
+        await rendered.clickButtonText('Save draft');
+        expect(createDraft).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            to:
+              action === 'Forward'
+                ? []
+                : action === 'Reply all'
+                  ? ['sender@example.com', 'colleague@example.com']
+                  : ['sender@example.com'],
+            cc: action === 'Reply all' ? ['copy@example.com'] : [],
+            bcc: [],
+            subject,
+            text: expect.stringContaining('Message body'),
+            inReplyTo: action === 'Forward' ? null : message.messageId,
+          })
+        );
+      } finally {
+        read.resolve(readMessage);
+        refresh.resolve({ items: [readMessage] });
+        rendered.unmount();
+      }
+    }
+  );
+
   it('keeps reply-all recipient placement and never carries Bcc into the draft', async () => {
     const message = detail(row('reply-1', 'Reply all contract'), {
       fromAddress: 'Sender <sender@example.com>',
