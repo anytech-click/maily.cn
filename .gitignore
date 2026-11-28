@@ -39,3 +39,20 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# playwright run artifacts
+test-results/
+playwright-report/
+.playwright-cli/
+
+# ad-hoc debug screenshots (real assets live in assets/ and playground/public/)
+/diag-*.png
+/playground/*.png
+
+# local tool state
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
+*.tsbuildinfo
+*.log
+.idea
