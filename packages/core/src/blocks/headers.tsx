@@ -28,7 +28,7 @@ export const headerLogoWithTextHorizontal = (t: TranslateFn): BlockItem => ({
               {
                 type: 'image',
                 attrs: {
-                  src: 'https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png',
+                  src: 'https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png',
                   alt: null,
                   title: null,
                   width: '32',
@@ -86,7 +86,7 @@ export const headerLogoWithTextVertical = (t: TranslateFn): BlockItem => ({
         {
           type: 'image',
           attrs: {
-            src: 'https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png',
+            src: 'https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png',
             alt: null,
             title: null,
             width: '48',
@@ -129,7 +129,7 @@ export const headerLogoWithCoverImage = (t: TranslateFn): BlockItem => ({
         {
           type: 'image',
           attrs: {
-            src: 'https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-hero.png',
+            src: 'https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-cover.png',
             alt: null,
             title: null,
             width: 600,
@@ -156,7 +156,7 @@ export const headerLogoWithCoverImage = (t: TranslateFn): BlockItem => ({
                 {
                   type: 'image',
                   attrs: {
-                    src: 'https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png',
+                    src: 'https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png',
                     alt: null,
                     title: null,
                     width: '48',

@@ -192,7 +192,7 @@
           "attrs": {
             "height": 20,
             "width": 20,
-            "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png",
+            "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png",
             "isSrcVariable": false,
             "alt": null,
             "title": null,
@@ -391,7 +391,7 @@
     {
       "type": "image",
       "attrs": {
-        "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png",
+        "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png",
         "alt": null,
         "title": null,
         "width": "48",
@@ -446,7 +446,7 @@
             {
               "type": "image",
               "attrs": {
-                "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png",
+                "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png",
                 "alt": null,
                 "title": null,
                 "width": "32",
@@ -498,7 +498,7 @@
     {
       "type": "image",
       "attrs": {
-        "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-hero.png",
+        "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-cover.png",
         "alt": null,
         "title": null,
         "width": 600,
@@ -531,7 +531,7 @@
             {
               "type": "image",
               "attrs": {
-                "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png",
+                "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png",
                 "alt": null,
                 "title": null,
                 "width": "48",
@@ -637,7 +637,7 @@
     {
       "type": "image",
       "attrs": {
-        "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png",
+        "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png",
         "alt": null,
         "title": null,
         "width": "42",
@@ -720,7 +720,7 @@
     {
       "type": "image",
       "attrs": {
-        "src": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png",
+        "src": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png",
         "alt": null,
         "title": null,
         "width": "48",

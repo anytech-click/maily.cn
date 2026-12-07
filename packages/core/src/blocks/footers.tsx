@@ -47,7 +47,7 @@ export const footerCommunityFeedbackCta = (t: TranslateFn): BlockItem => ({
         {
           type: 'image',
           attrs: {
-            src: 'https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png',
+            src: 'https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png',
             alt: null,
             title: null,
             width: '42',
@@ -97,7 +97,7 @@ export const footerCompanySignature = (t: TranslateFn): BlockItem => ({
         {
           type: 'image',
           attrs: {
-            src: 'https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/assets/branding/maily-cn-avatar.png',
+            src: 'https://raw.githubusercontent.com/anytech-click/maily.cn/main/assets/branding/anytech-logo.png',
             alt: null,
             title: null,
             width: '48',

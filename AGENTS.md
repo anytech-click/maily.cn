@@ -150,7 +150,7 @@ output is current, and runs the playground lint/build/browser tests.
 with `bunx --bun shadcn@latest init -t vite`) that consumes this repo's registry the
 way an end user would. Its `components.json` declares a local namespace
 `@maily → http://localhost:5173/r/{name}.json`, served from `playground/public/r`.
-The same app is published at `https://brokeboiflex.github.io/maily.cn/` by
+The same app is published at `https://anytech-click.github.io/maily.cn/` by
 `.github/workflows/deploy-playground.yml`; its Pages build uses the `/maily.cn/`
 Vite base while local development keeps `/`.
 Its presentation follows the sibling `shadcn-theme-provider-demo`: centered

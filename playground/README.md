@@ -4,11 +4,11 @@ A throwaway **Vite + React + Tailwind v4 + shadcn** app used to dev-test the
 `maily.cn` editor the way a real consumer would: by installing it from the local
 shadcn registry with `shadcn add`, instead of importing the workspace packages.
 
-**Live playground:** https://brokeboiflex.github.io/maily.cn/
+**Live playground:** https://anytech-click.github.io/maily.cn/
 
 The published page uses the same centered demo hierarchy as the
-[`shadcn-theme-provider`](https://github.com/brokeboiflex/shadcn-theme-provider)
-[showcase](https://brokeboiflex.github.io/shadcn-theme-provider-demo/): product
+[`shadcn-theme-provider`](https://github.com/anytech-click/shadcn-theme-provider)
+[showcase](https://anytech-click.github.io/shadcn-theme-provider-demo/): product
 introduction and resource links, visible Light/Dark/System and palette controls,
 an English/Polish component language switch, then framed editor and mailbox
 examples. The editor is seeded with editable content; on narrow screens, the

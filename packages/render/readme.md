@@ -6,10 +6,10 @@
 <br />
 
 <p align="center">
-  <a href="https://github.com/brokeboiflex/maily.cn/blob/main/license">
+  <a href="https://github.com/anytech-click/maily.cn/blob/main/license">
     <img src="https://img.shields.io/badge/License-MIT-222222.svg" />
   </a>
-  <a href="https://github.com/brokeboiflex/maily.cn">
+  <a href="https://github.com/anytech-click/maily.cn">
     <img src="https://img.shields.io/badge/Repository-maily.cn-222222.svg" alt="maily.cn repository" />
   </a>
   <a href="https://github.com/sponsors/brokeboiflex">
@@ -26,15 +26,15 @@ This workspace package is the renderer source used by the
 ## Recommended installation: maily.cn source
 
 Install `@maily/maily-render` through shadcn using the
-[root maily.cn instructions](../../README.md). The granular item copies only the
+[root maily.cn instructions](../../readme.md). The granular item copies only the
 renderer source and its runtime dependencies to `lib/maily-render/**`; install
 `@maily/maily-editor` separately when the application also needs the editor.
 
-## Upstream-compatible package build
+## Upstream npm package
 
-The command below installs the published `@maily-to/render` npm package. It is kept
-for compatibility and package development; it does **not** install the source-owned
-`maily.cn` registry block.
+The `@maily-to/render` package on npm is published by the upstream maily.to project
+and does not contain this repository's changes. Installing it does **not** install
+the source-owned `maily.cn` registry block.
 
 ```sh
 pnpm add @maily-to/render
@@ -138,7 +138,7 @@ const html = await maily.render();
 ## Contributions
 
 Feel free to submit pull requests, create issues, or spread the word through the
-[maily.cn repository](https://github.com/brokeboiflex/maily.cn).
+[maily.cn repository](https://github.com/anytech-click/maily.cn).
 
 ## Sponsors
 
@@ -149,4 +149,4 @@ If this renderer helps you ship, sponsorships are very welcome through
 
 MIT. Original Maily copyright &copy; [Arik Chakma](https://github.com/arikchakma)
 and contributors; maily.cn modifications are maintained by
-[brokeboiflex](https://github.com/brokeboiflex).
+[Anytech](https://anytech.click).

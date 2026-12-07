@@ -6,10 +6,10 @@
 <br />
 
 <p align="center">
-  <a href="https://github.com/brokeboiflex/maily.cn/blob/main/license">
+  <a href="https://github.com/anytech-click/maily.cn/blob/main/license">
     <img src="https://img.shields.io/badge/License-MIT-222222.svg" />
   </a>
-  <a href="https://github.com/brokeboiflex/maily.cn">
+  <a href="https://github.com/anytech-click/maily.cn">
     <img src="https://img.shields.io/badge/Repository-maily.cn-222222.svg" alt="maily.cn repository" />
   </a>
   <a href="https://github.com/sponsors/brokeboiflex">
@@ -29,11 +29,11 @@ Install the complete fork through shadcn using the
 [root maily.cn instructions](../../readme.md). Shared renderer utilities are included
 automatically in the generated registry block.
 
-## Upstream-compatible package build
+## Upstream npm package
 
-The command below installs the published `@maily-to/shared` npm package. It is kept
-for compatibility and package development; it does **not** install the source-owned
-`maily.cn` registry block.
+The `@maily-to/shared` package on npm is published by the upstream maily.to project
+and does not contain this repository's changes. Installing it does **not** install
+the source-owned `maily.cn` registry block.
 
 ```sh
 pnpm add @maily-to/shared
@@ -42,7 +42,7 @@ pnpm add @maily-to/shared
 ## Contributions
 
 Feel free to submit pull requests, create issues, or spread the word through the
-[maily.cn repository](https://github.com/brokeboiflex/maily.cn).
+[maily.cn repository](https://github.com/anytech-click/maily.cn).
 
 ## Sponsors
 
@@ -53,4 +53,4 @@ If the project helps you ship, sponsorships are very welcome through
 
 MIT. Original Maily copyright &copy; [Arik Chakma](https://github.com/arikchakma)
 and contributors; maily.cn modifications are maintained by
-[brokeboiflex](https://github.com/brokeboiflex).
+[Anytech](https://anytech.click).

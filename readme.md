@@ -32,7 +32,7 @@ actually use through the shadcn registry. You own those files, theme them, and c
 them like any other shadcn component.
 
 Try the editor and mailbox components in the
-[live playground](https://brokeboiflex.github.io/maily.cn/), including light,
+[live playground](https://anytech-click.github.io/maily.cn/), including light,
 dark, and system mode selection powered by `shadcn-theme-provider`.
 
 > Maily itself was created by [Arik Chakma](https://github.com/arikchakma) and its
@@ -46,7 +46,7 @@ Add the registry namespace to your existing shadcn project's `components.json`:
 ```jsonc
 {
   "registries": {
-    "@maily": "https://raw.githubusercontent.com/brokeboiflex/maily.cn/main/playground/public/r/{name}.json",
+    "@maily": "https://raw.githubusercontent.com/anytech-click/maily.cn/main/playground/public/r/{name}.json",
   },
 }
 ```
@@ -207,7 +207,7 @@ Storage stays under the consumer's control. Configure the image upload extension
 a handler that accepts a file and returns its public URL:
 
 ```tsx
-import { ImageUploadExtension } from '@/components/maily/editor/extensions';
+import { ImageUploadExtension } from '@/components/maily/extensions';
 
 <Editor
   extensions={[
@@ -485,7 +485,7 @@ real consumer harness is documented in [playground/README.md](./playground/READM
 
 `maily.cn` is built on [maily.to](https://github.com/arikchakma/maily.to) by
 [Arik Chakma](https://github.com/arikchakma) and contributors. The fork is maintained
-by [brokeboiflex](https://github.com/brokeboiflex).
+by [Anytech](https://anytech.click).
 
 ## License
 

@@ -682,7 +682,7 @@ function buildRegistryJson() {
   const registry = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'maily-prod-ready',
-    homepage: 'https://github.com/brokeboiflex/maily.cn',
+    homepage: 'https://github.com/anytech-click/maily.cn',
     items: [
       {
         name: 'maily-editor',

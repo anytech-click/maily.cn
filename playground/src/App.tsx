@@ -10,6 +10,7 @@ import type { Editor as TiptapEditor, JSONContent } from "@tiptap/core"
 import { Braces, Code2, ExternalLink, Palette } from "lucide-react"
 import { pl, enUS } from "react-day-picker/locale"
 
+import { AnytechWordmark } from "@/components/anytech-wordmark"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import {
@@ -1152,12 +1153,14 @@ export function App() {
     <div className="min-h-svh bg-background">
       <header className="mx-auto max-w-5xl px-4 pt-16 pb-10">
         <div className="animate-demo-intro text-center">
-          <img
-            src={`${playgroundBaseUrl}maily-cn-hero.png`}
-            alt=""
-            aria-hidden="true"
-            className="mx-auto mb-6 size-14 rounded-2xl object-cover ring-1 ring-foreground/10"
-          />
+          <a
+            href="https://anytech.click"
+            target="_blank"
+            rel="noreferrer"
+            className="mx-auto mb-6 block w-fit text-foreground"
+          >
+            <AnytechWordmark className="size-14" />
+          </a>
           <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
             Maily for shadcn
           </h1>
@@ -1168,7 +1171,7 @@ export function App() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Button asChild variant="outline" className="rounded-full px-4">
               <a
-                href="https://github.com/brokeboiflex/maily.cn"
+                href="https://github.com/anytech-click/maily.cn"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -1188,7 +1191,7 @@ export function App() {
             </Button>
             <Button asChild variant="outline" className="rounded-full px-4">
               <a
-                href="https://github.com/brokeboiflex/shadcn-theme-provider"
+                href="https://github.com/anytech-click/shadcn-theme-provider"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -1316,7 +1319,7 @@ export function App() {
               id="other-projects-title"
               className="text-2xl font-semibold tracking-tight"
             >
-              Check out my other projects
+              More from Anytech
             </h2>
             <p className="mt-2 text-muted-foreground">
               More open-source tools built for React and shadcn/ui.
@@ -1336,7 +1339,7 @@ export function App() {
             <CardContent>
               <Button asChild variant="outline">
                 <a
-                  href="https://brokeboiflex.github.io/shadcn-theme-provider-demo/"
+                  href="https://anytech-click.github.io/shadcn-theme-provider-demo/"
                   target="_blank"
                   rel="noreferrer"
                 >

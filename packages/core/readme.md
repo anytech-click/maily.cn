@@ -1,10 +1,10 @@
 <h1 align="center"><img height="150" src="../../assets/branding/maily-cn-avatar.png" alt="maily.cn avatar" /><br>maily.cn / @maily-to/core</h1>
 
 <p align="center">
-  <a href="https://github.com/brokeboiflex/maily.cn/blob/main/license">
+  <a href="https://github.com/anytech-click/maily.cn/blob/main/license">
     <img src="https://img.shields.io/badge/License-MIT-222222.svg" />
   </a>
-  <a href="https://github.com/brokeboiflex/maily.cn">
+  <a href="https://github.com/anytech-click/maily.cn">
     <img src="https://img.shields.io/badge/Repository-maily.cn-222222.svg" alt="maily.cn repository" />
   </a>
   <a href="https://github.com/sponsors/brokeboiflex">
@@ -25,27 +25,28 @@ Install the fork through shadcn by following the
 includes this repository's production hardening and copies the editor into the
 consumer's codebase.
 
-## Upstream-compatible package build
+## Upstream npm package
 
-The commands below install the published `@maily-to/core` npm package. They are kept
-for compatibility and workspace-package development; they do **not** install the
-source-owned `maily.cn` registry block.
+The `@maily-to/core` package on npm is published by the upstream maily.to project.
+When checked on 2026-12-07 its latest version, 0.3.7, ran on TipTap 2 and shipped
+its own stylesheet; it has neither the `labels` translation API nor the optional
+mailbox described below. Installing it does **not** install this repository's source:
 
 ```bash
 pnpm add @maily-to/core
-
-# for types
-pnpm add -D @tiptap/core@^3.32.0
 ```
 
-In either mode, the host supplies Tailwind v4 and shadcn theme tokens; the editor
-ships no private stylesheet.
-
-The canonical editor runs on TipTap 3.32. Custom extensions supplied through
-the `extensions` prop must use the same TipTap major so they share one ProseMirror
-type and runtime identity.
+This workspace keeps the `@maily-to/core` name for its package build. Its editor
+runs on TipTap 3.32 and ships no private stylesheet: the host supplies Tailwind v4
+and shadcn theme tokens. Custom extensions supplied through the `extensions` prop
+must use the same TipTap major so they share one ProseMirror type and runtime
+identity.
 
 ## Usage
+
+The examples import from the workspace package name. In a shadcn install the same
+exports come from `@/components/maily`, `@/components/maily/blocks`,
+`@/components/maily/extensions` and `@/components/maily/mailbox`.
 
 ```tsx
 import { useState } from 'react';
@@ -393,7 +394,7 @@ the original Maily project separately through
 
 MIT. Original Maily copyright &copy; [Arik Chakma](https://github.com/arikchakma)
 and contributors; maily.cn modifications are maintained by
-[brokeboiflex](https://github.com/brokeboiflex).
+[Anytech](https://anytech.click).
 
 ## Optional mailbox workflows
 
